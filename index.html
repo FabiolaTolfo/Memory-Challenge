@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operação Futuro | Desafio Tecnológico</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="topo">
+        <div class="logo">OPERAÇÃO <span>FUTURO</span></div>
+        <div class="status">MISSÃO 01 // DESAFIO DA MEMÓRIA</div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <p class="tag">SISTEMA INICIALIZADO</p>
+            <h1>DESAFIO <span>TECNOLÓGICO</span></h1>
+
+            <p class="descricao">
+                O futuro está em suas mãos! Encontre os pares correspondentes
+                e descubra alguns dos conceitos que fazem parte do universo
+                da tecnologia.
+            </p>
+
+            <p class="instrucao">
+                <strong>COMO JOGAR:</strong> vire duas cartas por vez e tente
+                encontrar o conceito e sua descrição correspondente.
+            </p>
+        </section>
+
+        <section class="painel">
+            <div class="indicador">
+                <span>PONTUAÇÃO</span>
+                <strong id="score">000</strong>
+            </div>
+
+            <div class="indicador">
+                <span>TENTATIVAS</span>
+                <strong id="attempts">0</strong>
+            </div>
+
+            <div class="indicador">
+                <span>TEMPO</span>
+                <strong id="timer">00:00</strong>
+            </div>
+        </section>
+
+        <div class="progresso">
+            <div id="progress-bar"></div>
+        </div>
+
+        <p class="progresso-texto" id="progress-text">
+            0 de 10 pares encontrados
+        </p>
+
+        <section id="game-board" class="game-board">
+            <!-- As cartas serão criadas pelo JavaScript -->
+        </section>
+
+        <div class="rodape-jogo">
+            <p>ENCONTRE TODOS OS PARES PARA CONCLUIR A MISSÃO</p>
+            <button id="restart-button" class="restart-button">
+                REINICIAR DESAFIO
+            </button>
+        </div>
+
+    </main>
+
+    <div id="win-screen" class="win-screen hidden">
+        <div class="win-box">
+            <p class="tag">MISSÃO CONCLUÍDA</p>
+            <h2>VOCÊ CONSEGUIU!</h2>
+
+            <p>
+                Todos os pares foram encontrados. Você desbloqueou
+                uma nova etapa da Operação Futuro!
+            </p>
+
+            <div class="resultado">
+                <div>
+                    <span>PONTUAÇÃO FINAL</span>
+                    <strong id="final-score">0</strong>
+                </div>
+
+                <div>
+                    <span>TEMPO</span>
+                    <strong id="final-time">00:00</strong>
+                </div>
+            </div>
+
+            <p class="mensagem-final">
+                O futuro não acontece sozinho. Ele é construído por
+                pessoas curiosas, criativas e que gostam de aprender.
+            </p>
+
+            <button id="play-again" class="restart-button">
+                JOGAR NOVAMENTE
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
