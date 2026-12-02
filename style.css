@@ -1,0 +1,397 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --fundo: #080b18;
+    --painel: #11182c;
+    --azul: #00d9ff;
+    --roxo: #9b5cff;
+    --branco: #f2f5ff;
+    --texto: #aebbd4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #17254a 0%, transparent 45%),
+        var(--fundo);
+    color: var(--branco);
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    border-bottom: 1px solid #24304d;
+    background: rgba(8, 11, 24, 0.85);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--azul);
+}
+
+.status {
+    color: var(--azul);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.tag {
+    color: var(--azul);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(26px, 5vw, 42px);
+    margin-bottom: 18px;
+}
+
+h1 span {
+    color: var(--azul);
+}
+
+.descricao {
+    max-width: 650px;
+    margin: 0 auto 18px;
+    color: var(--texto);
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.instrucao {
+    color: var(--branco);
+    font-size: 17px;
+}
+
+.painel {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 30px 0 20px;
+}
+
+.indicador {
+    background: var(--painel);
+    border: 1px solid #293653;
+    border-radius: 10px;
+    padding: 12px 25px;
+    min-width: 130px;
+    text-align: center;
+}
+
+.indicador span {
+    display: block;
+    color: var(--texto);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.indicador strong {
+    display: block;
+    margin-top: 5px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    color: var(--azul);
+}
+
+.progresso {
+    width: 100%;
+    height: 9px;
+    background: #202b45;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 25px;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--roxo), var(--azul));
+    transition: width 0.4s ease;
+}
+
+.progresso-texto {
+    text-align: center;
+    color: var(--texto);
+    margin: 10px 0 25px;
+    font-size: 15px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.card {
+    min-height: 145px;
+    border: 1px solid #344467;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #182541, #10172b);
+    color: var(--branco);
+    cursor: pointer;
+    perspective: 1000px;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.card:hover:not(.matched):not(.flipped) {
+    transform: translateY(-4px);
+    border-color: var(--azul);
+}
+
+.card-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.45s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner,
+.card.matched .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 38px;
+    color: var(--azul);
+    background:
+        linear-gradient(135deg, rgba(0, 217, 255, 0.08), transparent),
+        #111a30;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: #172642;
+    border: 1px solid var(--azul);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.card.matched {
+    border-color: #42e6b5;
+    cursor: default;
+}
+
+.card.matched .card-back {
+    background: #12352f;
+    border-color: #42e6b5;
+    color: #b9ffe9;
+}
+
+.rodape-jogo {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.rodape-jogo p {
+    color: var(--texto);
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.restart-button {
+    background: transparent;
+    border: 1px solid var(--azul);
+    border-radius: 6px;
+    padding: 12px 25px;
+    color: var(--azul);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.restart-button:hover {
+    background: var(--azul);
+    color: var(--fundo);
+}
+
+.win-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(3, 6, 17, 0.94);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.win-box {
+    width: 100%;
+    max-width: 550px;
+    background: var(--painel);
+    border: 1px solid var(--azul);
+    border-radius: 16px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(0, 217, 255, 0.15);
+}
+
+.win-box h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    color: var(--azul);
+    margin-bottom: 18px;
+}
+
+.win-box > p {
+    color: var(--texto);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.resultado {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin: 28px 0;
+}
+
+.resultado span {
+    display: block;
+    color: var(--texto);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.resultado strong {
+    display: block;
+    color: var(--azul);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.mensagem-final {
+    margin-bottom: 25px;
+}
+
+@media (max-width: 700px) {
+    .topo {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .painel {
+        gap: 8px;
+    }
+
+    .indicador {
+        min-width: 0;
+        flex: 1;
+        padding: 10px 5px;
+    }
+
+    .indicador span {
+        font-size: 10px;
+    }
+
+    .indicador strong {
+        font-size: 19px;
+    }
+
+    .game-board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .card {
+        min-height: 115px;
+    }
+
+    .card-front {
+        font-size: 30px;
+    }
+
+    .card-back {
+        font-size: 15px;
+        padding: 7px;
+    }
+
+    .win-box {
+        padding: 25px 18px;
+    }
+
+    .win-box h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 380px) {
+    .card {
+        min-height: 100px;
+    }
+
+    .card-back {
+        font-size: 13px;
+    }
+}
